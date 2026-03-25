@@ -1,0 +1,13 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags:
+    - deploy-gpu
+  variables:
+    GIT_STRATEGY: none
+  only:
+    - main
+  script:
+    - cd ~/meeting-minutes && git pull origin main && docker compose up -d --build --force-recreate

@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+faster-whisper
+pyannote.audio
+openai
+silero-vad
+
+# CUDA 12 compatible torch
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch
+torchaudio

@@ -1,0 +1,47 @@
+services:
+
+  meeting-service:
+    build: ./meeting_service
+    container_name: meeting-service
+    ports:
+      - "8010:8010"
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+      - VLLM_URL=http://vllm-server:8012
+      - MAX_FILE_MB=500
+    volumes:
+      - ./Models_Cache:/root/.cache
+      - ./Models_CT2:/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    depends_on:
+      - vllm-server
+
+  vllm-server:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-server
+    ports:
+      - "8012:8012"
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN}
+    volumes:
+      - ./Models_Cache:/root/.cache
+    command: >
+      --model QuantTrio/Qwen3.5-27B-AWQ
+      --quantization awq_marlin
+      --max-model-len 131072
+      --gpu-memory-utilization 0.25
+      --port 8012
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

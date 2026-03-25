@@ -1,0 +1,14 @@
+# Modele cache - prea mari pentru Git
+Models_Cache/
+Models_CT2/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Env
+.env
+
+# Fisiere temporare
+*.tmp
